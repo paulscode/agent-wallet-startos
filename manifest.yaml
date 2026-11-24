@@ -1,6 +1,6 @@
 id: agent-wallet
 title: "Agent Wallet"
-version: 0.4.18.5
+version: 0.4.18.6
 release-notes: "Updates the Lightning library behind the BOLT 12 gateway with fixes for crashes and denial-of-service bugs in onion messages, and rebuilds the images on current Python and system libraries with security fixes and current CA certificates."
 license: MIT
 wrapper-repo: "https://github.com/paulscode/agent-wallet-startos"

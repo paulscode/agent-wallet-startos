@@ -4,6 +4,7 @@ import { storeJson } from './fileModels/store.json'
 import { fernetKey, urlsafe } from './secrets'
 import { sdk } from './sdk'
 import {
+  bounded,
   dashboardPort,
   electrumPort,
   elementsElectrsHost,
@@ -13,6 +14,7 @@ import {
   lndRestPort,
   mempoolApiPort,
   mempoolHosts,
+  unanswered,
 } from './utils'
 
 export const main = sdk.setupMain(async ({ effects }) => {
@@ -177,11 +179,14 @@ export const main = sdk.setupMain(async ({ effects }) => {
         },
         ready: {
           display: 'Web Interface',
-          fn: () =>
-            sdk.healthCheck.checkPortListening(effects, dashboardPort, {
-              successMessage: 'The dashboard is ready',
-              errorMessage: 'The dashboard is starting',
-            }),
+          fn: bounded(
+            () =>
+              sdk.healthCheck.checkPortListening(effects, dashboardPort, {
+                successMessage: 'The dashboard is ready',
+                errorMessage: 'The dashboard is starting',
+              }),
+            unanswered,
+          ),
         },
         requires: [],
       })
@@ -190,7 +195,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
       .addHealthCheck('node-connectivity', {
         ready: {
           display: 'Node Connectivity',
-          fn: async () => {
+          fn: bounded(async () => {
             const res = await container
               .exec(
                 [
@@ -214,7 +219,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
               message:
                 'Waiting on LND / database (the dashboard may already be usable)',
             }
-          },
+          }, unanswered),
         },
         requires: [],
       })

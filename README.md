@@ -23,6 +23,19 @@ payouts). It integrates with installed StartOS services as prerequisites:
 - **elements-electrs** (the Liquid Electrum Server) — only when the experimental
   Liquid hop in Anonymize is enabled.
 
+On StartOS 0.4.x the package reports two health checks: **Web Interface** (the
+dashboard's port is listening; the readiness signal) and **Node Connectivity**
+(the dashboard's `/ready` answers, meaning LND and the database are reachable;
+it never blocks the package). Every run of both goes through `bounded` in
+`startos/utils.ts`. start-sdk awaits a check's run with no limit, and a stop
+waits for every check before the wallet is signalled, so one run that never
+returned (a subcontainer `exec` waiting on its mounts) would hold up Stop,
+updates and restarts. A run still pending after a minute is left behind: the
+check repeats its last result twice, then reads _This check has not finished
+after a minute_ (`starting`, never `failure`). No second run starts while one is
+pending, and a run that finishes late is the next call's answer. A minute is
+twice the 30 s after which `exec` kills Node Connectivity's curl.
+
 ## Supported StartOS versions
 
 Two packages from one source tree (see `Makefile`):
