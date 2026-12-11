@@ -44,7 +44,11 @@ export type MempoolFlavor = (typeof mempoolFlavors)[number]
 // The separate Liquid Electrum backend (required only with the Liquid hop).
 export const elementsElectrsHostId = 'electrum'
 
-/** A dependency binding's bridge address (`startos.internal:<port>`), read once. */
+/**
+ * A dependency binding's bridge address (`startos.internal:<port>`), read
+ * reactively: if it changes (the dependency is installed after the wallet
+ * started, or its port is reassigned), main restarts with the new address.
+ */
 const bridge = (
   effects: T.Effects,
   packageId: string,
@@ -54,7 +58,7 @@ const bridge = (
 ) =>
   sdk.host
     .getBridgeAddress(effects, { packageId, hostId, internalPort, ssl })
-    .once()
+    .const()
 
 export const lndRestAddress = (effects: T.Effects) =>
   bridge(effects, 'lnd', lndControlHostId, lndRestPort, true)
@@ -87,7 +91,7 @@ export const mempoolAddress = async (
       )
       return entry ? Number(entry[0]) : null
     })
-    .once()
+    .const()
   if (internalPort === null) return null
   return bridge(effects, flavor, 'main', internalPort, false)
 }

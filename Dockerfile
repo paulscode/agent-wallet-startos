@@ -3,9 +3,9 @@
 # Layers PostgreSQL + Redis + Tor onto the published Agent Wallet base image
 # (the same image native users run) and supervises them with s6-overlay.
 #
-# The base image is the same image native users run, published by the app repo's
-# CI as `:edge` + `:sha-<short>` (multi-arch x86_64 + aarch64) while iterating,
-# and as immutable version tags (pinned by digest here) for official releases.
+# The base image is the same image native users run. Release images are built
+# and pushed by hand from the app repo (multi-arch x86_64 + aarch64), tagged with
+# the core version (x.y.z), and pinned by digest here.
 # Override for a local build or a release:
 #   docker build --build-arg APP_IMAGE=paulscode/agent-wallet@sha256:<digest> .
 #
@@ -18,16 +18,16 @@
 # tested image set. Both are multi-arch (linux/amd64 + linux/arm64). This is the
 # same app + gateway image set the Umbrel wrapper pins, so both packages run
 # byte-identical binaries.
-#   APP_IMAGE     paulscode/agent-wallet:0.4.18.1
-#                 (app 0.4.18 rebuilt on python:3.12-slim 3.12.15, Debian trixie)
-#   GATEWAY_IMAGE paulscode/agent-wallet-bolt12-gateway:0.1.4.0
-#                 (LDK lightning 0.2.7, Rust 1.98, Debian trixie)
-# Override for a dev build, e.g. --build-arg APP_IMAGE=paulscode/agent-wallet:edge
-# PLACEHOLDER (0.4.18:5): these tags are not pushed yet. Push both images, then
-# replace each tag below with its manifest-list digest (image@sha256:...) before
-# the release build, as every earlier release pinned them.
-ARG APP_IMAGE=paulscode/agent-wallet:0.4.18.1
-ARG GATEWAY_IMAGE=paulscode/agent-wallet-bolt12-gateway:0.1.4.0
+#   APP_IMAGE     paulscode/agent-wallet:0.4.19
+#                 (python:3.12-slim 3.12.16, Debian 13.8, Node 24.24.0)
+#   GATEWAY_IMAGE paulscode/agent-wallet-bolt12-gateway:0.1.4
+#                 (LDK lightning 0.2.7, Rust 1.98, Debian 13.8)
+# Override for a dev build, e.g. --build-arg APP_IMAGE=<image>
+# PLACEHOLDER (0.4.19:0): these tags are not pushed yet, so a build fails here.
+# Push both images, then append each one's manifest-list digest
+# (image:tag@sha256:...) before the release build.
+ARG APP_IMAGE=paulscode/agent-wallet:0.4.19
+ARG GATEWAY_IMAGE=paulscode/agent-wallet-bolt12-gateway:0.1.4
 
 FROM ${GATEWAY_IMAGE} AS gateway
 

@@ -10,16 +10,17 @@
 # Built and pushed by agent-wallet-umbrel/build-umbrel-images.sh as
 # paulscode/agent-wallet-umbrel (multi-arch linux/amd64 + linux/arm64).
 #
-# Pinned by digest for the 0.4.18.1 Umbrel release, the same image set as the
-# StartOS 0.4.18:5 release (see Dockerfile).
-#   APP_IMAGE     paulscode/agent-wallet:0.4.18.1
-#   GATEWAY_IMAGE paulscode/agent-wallet-bolt12-gateway:0.1.4.0
-# Override for a dev build, e.g. --build-arg APP_IMAGE=paulscode/agent-wallet:edge
-# PLACEHOLDER (0.4.18:5): these tags are not pushed yet. Push both images, then
-# replace each tag below with its manifest-list digest (image@sha256:...) before
-# the release build, as every earlier release pinned them.
-ARG APP_IMAGE=paulscode/agent-wallet:0.4.18.1
-ARG GATEWAY_IMAGE=paulscode/agent-wallet-bolt12-gateway:0.1.4.0
+# Pinned by digest for the 0.4.19.0 Umbrel release, the same image set as the
+# StartOS 0.4.19:0 release (see Dockerfile). Build the Umbrel image only after
+# both pins below carry their digests.
+#   APP_IMAGE     paulscode/agent-wallet:0.4.19
+#   GATEWAY_IMAGE paulscode/agent-wallet-bolt12-gateway:0.1.4
+# Override for a dev build, e.g. --build-arg APP_IMAGE=<image>
+# PLACEHOLDER (0.4.19.0): these tags are not pushed yet, so a build fails here.
+# Push both images, then append each one's manifest-list digest
+# (image:tag@sha256:...) before the Umbrel build.
+ARG APP_IMAGE=paulscode/agent-wallet:0.4.19
+ARG GATEWAY_IMAGE=paulscode/agent-wallet-bolt12-gateway:0.1.4
 
 FROM ${GATEWAY_IMAGE} AS gateway
 

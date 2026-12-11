@@ -77,10 +77,11 @@ export const main = sdk.setupMain(async ({ effects }) => {
     .then((b) => b.toString('hex'))
     .catch(() => '')
 
-  // Dependencies' bridge addresses (`startos.internal:<port>`). Read once, like
-  // the rest of this setup: a dependency that is not installed or not bound
-  // yet resolves to null, and the wallet starts with that backend unset (its
-  // health check says so) rather than the service failing to start.
+  // Dependencies' bridge addresses (`startos.internal:<port>`), read reactively
+  // (see utils.ts). A dependency that is not installed or not bound yet
+  // resolves to null, and the wallet starts with that backend unset (its
+  // health check says so) rather than failing to start; once it binds, main
+  // restarts with its address.
   const lndRest = await lndRestAddress(effects)
   const indexer = await indexerAddress(effects, cfg.indexer)
   const mempoolApi = await mempoolAddress(effects, cfg.mempool)
