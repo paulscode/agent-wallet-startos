@@ -6,14 +6,11 @@ import { sdk } from './sdk'
 import {
   bounded,
   dashboardPort,
-  electrumPort,
-  elementsElectrsHost,
-  indexerHosts,
-  lndHost,
+  elementsElectrsAddress,
+  indexerAddress,
   lndMountpoint,
-  lndRestPort,
-  mempoolApiPort,
-  mempoolHosts,
+  lndRestAddress,
+  mempoolAddress,
   unanswered,
 } from './utils'
 
@@ -45,7 +42,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
   // mountDependency, add `lnd-startos` to package.json and pass it as the generic.
   const mounts = sdk.Mounts.of()
     .mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath: null,
       mountpoint: '/data',
       readonly: false,
@@ -80,8 +77,18 @@ export const main = sdk.setupMain(async ({ effects }) => {
     .then((b) => b.toString('hex'))
     .catch(() => '')
 
+  // Dependencies' bridge addresses (`startos.internal:<port>`). Read once, like
+  // the rest of this setup: a dependency that is not installed or not bound
+  // yet resolves to null, and the wallet starts with that backend unset (its
+  // health check says so) rather than the service failing to start.
+  const lndRest = await lndRestAddress(effects)
+  const indexer = await indexerAddress(effects, cfg.indexer)
+  const mempoolApi = await mempoolAddress(effects, cfg.mempool)
+  const elementsElectrs =
+    cfg.anonymize && cfg.liquid ? await elementsElectrsAddress(effects) : null
+
   // User-facing Mempool explorer URL for the dashboard's clickable links. The
-  // internal LND_MEMPOOL_URL (.startos) is not browser-reachable, so resolve, in
+  // internal LND_MEMPOOL_URL (startos.internal) is not browser-reachable, so resolve, in
   // order: an explicit operator override, the installed Mempool's own address
   // (auto-detected from the dependency's exported interface — LAN/.local
   // preferred, then its .onion), then the public mempool.space. Read once (not
@@ -105,7 +112,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     autoMempoolUrl = ''
   }
   const mempoolPublicUrl =
-    (cfg.mempoolExplorerUrl || '').trim() ||
+    (cfg.mempoolExplorerUrl ?? '').trim() ||
     autoMempoolUrl ||
     'https://mempool.space'
 
@@ -134,12 +141,12 @@ export const main = sdk.setupMain(async ({ effects }) => {
     // gateway s6 service idle.
     BOLT12_GATEWAY_GRPC: cfg.bolt12 ? '127.0.0.1:50061' : '',
 
-    LND_REST_URL: `https://${lndHost}:${lndRestPort}`,
+    LND_REST_URL: lndRest ? `https://${lndRest}` : '',
     LND_MACAROON_HEX: macaroonHex,
     LND_TLS_CERT: tlsCertB64,
 
-    LND_ELECTRUM_URL: `tcp://${indexerHosts[cfg.indexer]}:${electrumPort}`,
-    LND_MEMPOOL_URL: `http://${mempoolHosts[cfg.mempool]}:${mempoolApiPort}`,
+    LND_ELECTRUM_URL: indexer ? `tcp://${indexer}` : '',
+    LND_MEMPOOL_URL: mempoolApi ? `http://${mempoolApi}` : '',
     MEMPOOL_PUBLIC_URL: mempoolPublicUrl,
 
     ANONYMIZE_ENABLED: String(cfg.anonymize),
@@ -160,7 +167,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
       Object.assign(env, {
         ANONYMIZE_LIQUID_SEED_FERNET: anon.liquidSeedFernet,
         ANONYMIZE_LIQUID_INTEGRATION_VERIFIED: 'true',
-        ANONYMIZE_LIQUID_ELECTRUM_URL: `tcp://${elementsElectrsHost}:${electrumPort}`,
+        ANONYMIZE_LIQUID_ELECTRUM_URL: elementsElectrs
+          ? `tcp://${elementsElectrs}`
+          : '',
       })
     }
   }
@@ -195,7 +204,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
       .addHealthCheck('node-connectivity', {
         ready: {
           display: 'Node Connectivity',
-          fn: bounded(async () => {
+          fn: bounded(async (signal) => {
             const res = await container
               .exec(
                 [
@@ -205,7 +214,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
                   '/dev/null',
                   `http://127.0.0.1:${dashboardPort}/ready`,
                 ],
-                {},
+                { abort: signal },
               )
               .catch(() => null)
             if (res && res.exitCode === 0) {

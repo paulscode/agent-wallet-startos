@@ -11,6 +11,10 @@ export const seedFiles = sdk.setupOnInit(async (effects) => {
   const cfg = await configJson.read().once()
   await configJson.merge(effects, {
     dashboardPassword: cfg?.dashboardPassword || urlsafe(32),
+    // start-sdk 5 rejects '' in a text field, so a blank override that an
+    // older version stored as '' becomes null, or the Configure form would
+    // not open.
+    mempoolExplorerUrl: cfg?.mempoolExplorerUrl?.trim() || null,
   })
 
   const store = await storeJson.read().once()

@@ -21,7 +21,9 @@ export const configJson = FileHelper.json(
     // 0.4.x defaults to Fulcrum (see actions/config.ts); the 0.3.x package
     // defaults to Electrs.
     indexer: z.enum(['electrs', 'fulcrum']).catch('fulcrum'),
-    mempoolExplorerUrl: z.string().nullable().catch(''),
+    // start-sdk 5 text fields reject '', so blank is null. init normalizes an
+    // '' stored by an older version (seedFiles.ts).
+    mempoolExplorerUrl: z.string().nullable().catch(null),
     dashboardPassword: z.string().catch(''),
     braiinsDeposit: z.boolean().catch(true),
     bolt12: z.boolean().catch(true),

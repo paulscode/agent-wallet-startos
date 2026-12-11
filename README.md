@@ -38,15 +38,16 @@ twice the 30 s after which `exec` kills Node Connectivity's curl.
 
 ## Supported StartOS versions
 
-Two packages from one source tree (see `Makefile`):
+- `agent-wallet-040.s9pk`: StartOS **0.4.3** or later (start-sdk 5; sources in
+  `startos/`). Dependencies are reached at their bridge addresses
+  (`startos.internal:<port>`), which 0.4.3 introduced.
 
-- `agent-wallet-040.s9pk` — StartOS **0.4.x** (start-sdk; sources in `startos/`).
-- `agent-wallet-0351.s9pk` — StartOS **0.3.5.x** (Embassy; `manifest.yaml` + `scripts/`).
+StartOS 0.3.5.1 is end of life. Its package (`manifest.yaml` + `scripts/`) is no
+longer built; 0.4.18:4 was the last release that carried it.
 
 ## Building
 
-Prerequisites: `start-cli`, `start-sdk`, `docker buildx`, Node.js/`npm`, `deno`
-(0.3.x), `yq`, `jq`.
+Prerequisites: `start-cli` (3.0.0 or later), `docker buildx`, Node.js/`npm`.
 
 The wrapper image is built `FROM` two images published from the app repo (the
 same binaries native users run):
@@ -73,9 +74,8 @@ dev build can override them, e.g. `--build-arg APP_IMAGE=paulscode/agent-wallet:
 
 | Command | Result |
 |---------|--------|
-| `make 040-x86_64` | 0.4.0, x86_64 — the fast dev loop |
-| `make 0351-x86_64` | 0.3.5.1, x86_64 |
-| `make release` | both universal (x86_64 + aarch64) packages → `builds/<version>/` + `SHA256SUMS` |
+| `make 040-x86_64` | x86_64 only, the fast dev loop |
+| `make release` | the universal (x86_64 + aarch64) package → `builds/<version>/` + `SHA256SUMS` |
 | `make install-040-x86_64` | install the matching build to your StartOS server |
 | `make clean` | remove build artifacts |
 

@@ -98,8 +98,12 @@ export const config = sdk.Action.withInput(
 
   inputSpec,
 
-  // Pre-fill with the current config (the dashboard password was seeded on init).
-  async ({ effects }) => configJson.read().once(),
+  // Pre-fill with the current config (the dashboard password was seeded on
+  // init). A blank URL is null: start-sdk 5 text fields reject ''.
+  async ({ effects }) => {
+    const cfg = await configJson.read().once()
+    return cfg && { ...cfg, mempoolExplorerUrl: cfg.mempoolExplorerUrl || null }
+  },
 
   async ({ effects, input }) => configJson.merge(effects, input),
 )
