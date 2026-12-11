@@ -9,8 +9,8 @@ export const current = VersionInfo.of({
       'pays a swap. ' +
       'Boltz claims are no longer reported as failed after they broadcast, ' +
       'and the fallback claim and refund for when Boltz will not co-sign now ' +
-      'build valid transactions, including in Anonymize. Claims and refunds ' +
-      'are also broadcast through your own LND. ' +
+      'build valid transactions, including in Anonymize. Bitcoin claims and ' +
+      'refunds are also broadcast through your own LND. ' +
       'Security updates: Python, Node and Rust dependencies with published ' +
       'advisories, Node 24, and current Python and Debian images. ' +
       'Updates the Lightning library behind the BOLT 12 gateway with fixes ' +
