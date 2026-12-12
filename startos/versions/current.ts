@@ -1,33 +1,56 @@
+import { readFile, writeFile } from 'fs/promises'
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
+import { sdk } from '../sdk'
+
+// Read a JSON file on the main volume as a plain object (null when missing or
+// unreadable). The migration edits the raw files: merging through the file
+// models cannot delete a key.
+const readRaw = async (subpath: string) =>
+  readFile(sdk.volumes.main.subpath(subpath), 'utf8')
+    .then((t) => JSON.parse(t) as Record<string, unknown>)
+    .catch(() => null)
+
+const writeRaw = (subpath: string, data: Record<string, unknown>) =>
+  writeFile(sdk.volumes.main.subpath(subpath), JSON.stringify(data))
 
 export const current = VersionInfo.of({
-  version: '0.4.20:0',
+  version: '0.5.0:0',
   releaseNotes: {
+    // DRAFT for Paul's review before release.
     en_US:
       'Requires StartOS 0.4.3. ' +
-      'A swap Boltz has already locked up can now be finished without Boltz. ' +
-      'The fallback claim and refund find the swap on chain when Boltz cannot ' +
-      'be asked, a swap you already paid is no longer marked failed when Boltz ' +
-      'stops answering, and a failed fallback claim can be tried again. ' +
-      "Restarts no longer hand Anonymize swaps to the wallet's own swap " +
-      'processor, or Braiins deposits paid from another wallet to your node. ' +
-      'Anonymize can now refund an on-chain swap, also after its operator goes ' +
-      'away. Its claims go out through its own operator and connection after ' +
-      'its checks and delay, and a claim the operator does not take is sent ' +
-      'anyway. Claims and refunds pay a current fee rate, with a cap. ' +
-      "A swap's timeout is checked before the wallet pays or funds it, and " +
-      'before a claim reveals your preimage the lockup must be on chain in ' +
-      'full. ' +
-      'Boltz is still the only swap service in this version and may not ' +
-      'complete swaps until it is fully back. If it never locks up a swap ' +
-      'you paid, the Lightning payment comes back when the swap times out. ' +
-      'Support for other swap services is planned for the next release.',
+      'Swaps use SATS Routing and Middle Way, with Boltz kept for swaps made ' +
+      'with it. The Liquid option in Anonymize and the Braiins deposit feature ' +
+      'are removed; finish or cancel any Braiins deposit before updating. ' +
+      'Mempool BIP-110 is no longer offered: an install still using it is ' +
+      'moved to the official Mempool, which needs to be installed.',
   },
   migrations: {
-    // Nothing on disk changes shape. A blank Mempool URL stored as '' becomes
-    // null in init (seedFiles.ts), which runs on every update. The app's own
-    // database migration (052) runs at start.
-    up: async ({ effects }) => {},
+    // Drop the settings of the removed features, and move an install still on
+    // the removed Mempool BIP-110 / RDTS to the official Mempool. Idempotent.
+    up: async ({ effects }) => {
+      const cfg = await readRaw('/config.json')
+      if (cfg) {
+        let changed = false
+        for (const key of ['liquid', 'braiinsDeposit']) {
+          if (key in cfg) {
+            delete cfg[key]
+            changed = true
+          }
+        }
+        if (cfg.mempool === 'mempool-rdts') {
+          cfg.mempool = 'mempool'
+          changed = true
+        }
+        if (changed) await writeRaw('/config.json', cfg)
+      }
+      const store = await readRaw('/store.json')
+      const anon = store?.anonymize as Record<string, unknown> | undefined
+      if (store && anon && 'liquidSeedFernet' in anon) {
+        delete anon.liquidSeedFernet
+        await writeRaw('/store.json', store)
+      }
+    },
     down: IMPOSSIBLE,
   },
 })

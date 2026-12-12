@@ -32,17 +32,8 @@ export const indexerHostIds = {
 // Mempool explorer flavors (exactly one selected). Only the web UI is bound;
 // its nginx serves the same `/api` paths as the backend's internal port 8999,
 // which no longer resolves from another package.
-export const mempoolFlavors = [
-  'mempool',
-  'mempool-pruned',
-  // Retired with the BIP-110 soft fork it visualised. Kept so an install already
-  // pointed at it keeps working; new installs default to the official Mempool.
-  'mempool-rdts',
-] as const
+export const mempoolFlavors = ['mempool', 'mempool-pruned'] as const
 export type MempoolFlavor = (typeof mempoolFlavors)[number]
-
-// The separate Liquid Electrum backend (required only with the Liquid hop).
-export const elementsElectrsHostId = 'electrum'
 
 /**
  * A dependency binding's bridge address (`startos.internal:<port>`), read
@@ -65,15 +56,6 @@ export const lndRestAddress = (effects: T.Effects) =>
 
 export const indexerAddress = (effects: T.Effects, indexer: Indexer) =>
   bridge(effects, indexer, indexerHostIds[indexer], electrumPort, false)
-
-export const elementsElectrsAddress = (effects: T.Effects) =>
-  bridge(
-    effects,
-    'elements-electrs',
-    elementsElectrsHostId,
-    electrumPort,
-    false,
-  )
 
 /**
  * The selected Mempool's web UI, plaintext. Every flavor exports `webui` from

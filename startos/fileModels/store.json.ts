@@ -28,7 +28,6 @@ export const storeJson = FileHelper.json(
         stepupCookieHmacKeyFernet: z.string().catch(''),
         decoySeedFernet: z.string().catch(''),
         decoySeedAccountKey: z.string().catch(''),
-        liquidSeedFernet: z.string().catch(''),
       })
       .catch({
         reuseDetectionKeyFernet: '',
@@ -38,7 +37,6 @@ export const storeJson = FileHelper.json(
         stepupCookieHmacKeyFernet: '',
         decoySeedFernet: '',
         decoySeedAccountKey: '',
-        liquidSeedFernet: '',
       }),
   }),
 )

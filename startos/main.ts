@@ -6,7 +6,6 @@ import { sdk } from './sdk'
 import {
   bounded,
   dashboardPort,
-  elementsElectrsAddress,
   indexerAddress,
   lndMountpoint,
   lndRestAddress,
@@ -32,7 +31,6 @@ export const main = sdk.setupMain(async ({ effects }) => {
       stepupCookieHmacKeyFernet: fernetKey(),
       decoySeedFernet: fernetKey(),
       decoySeedAccountKey: urlsafe(32),
-      liquidSeedFernet: fernetKey(),
     }
     await storeJson.merge(effects, { anonymize: anon })
   }
@@ -85,8 +83,6 @@ export const main = sdk.setupMain(async ({ effects }) => {
   const lndRest = await lndRestAddress(effects)
   const indexer = await indexerAddress(effects, cfg.indexer)
   const mempoolApi = await mempoolAddress(effects, cfg.mempool)
-  const elementsElectrs =
-    cfg.anonymize && cfg.liquid ? await elementsElectrsAddress(effects) : null
 
   // User-facing Mempool explorer URL for the dashboard's clickable links. The
   // internal LND_MEMPOOL_URL (startos.internal) is not browser-reachable, so resolve, in
@@ -134,8 +130,6 @@ export const main = sdk.setupMain(async ({ effects }) => {
     REDIS_PASSWORD: store.redisPassword,
     TOR_CONTROL_PASSWORD: store.torControlPassword,
     DASHBOARD_TOKEN: cfg.dashboardPassword,
-    // Braiins / Pool Deposit tab (default on); the dashboard shows/hides the tab.
-    BRAIINS_DEPOSIT_ENABLED: String(cfg.braiinsDeposit),
     BOLT12_GATEWAY_TOKEN: store.bolt12GatewayToken,
     // BOLT 12 toggle (default on): point the wallet at the co-resident gateway
     // over loopback when enabled; empty keeps both the wallet runtime and the
@@ -151,7 +145,6 @@ export const main = sdk.setupMain(async ({ effects }) => {
     MEMPOOL_PUBLIC_URL: mempoolPublicUrl,
 
     ANONYMIZE_ENABLED: String(cfg.anonymize),
-    ANONYMIZE_LIQUID_ENABLED: String(cfg.anonymize && cfg.liquid),
   }
 
   if (cfg.anonymize) {
@@ -164,15 +157,6 @@ export const main = sdk.setupMain(async ({ effects }) => {
       ANONYMIZE_DECOY_SEED_FERNET: anon.decoySeedFernet,
       ANONYMIZE_DECOY_SEED_ACCOUNT_KEY: anon.decoySeedAccountKey,
     })
-    if (cfg.liquid) {
-      Object.assign(env, {
-        ANONYMIZE_LIQUID_SEED_FERNET: anon.liquidSeedFernet,
-        ANONYMIZE_LIQUID_INTEGRATION_VERIFIED: 'true',
-        ANONYMIZE_LIQUID_ELECTRUM_URL: elementsElectrs
-          ? `tcp://${elementsElectrs}`
-          : '',
-      })
-    }
   }
 
   return (

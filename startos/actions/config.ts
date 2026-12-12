@@ -20,7 +20,6 @@ export const inputSpec = InputSpec.of({
     values: {
       mempool: 'Mempool (official)',
       'mempool-pruned': 'Mempool Pruned',
-      'mempool-rdts': 'Mempool BIP-110 / RDTS (retired)',
     },
     default: 'mempool',
   }),
@@ -40,12 +39,6 @@ export const inputSpec = InputSpec.of({
     default: null,
     masked: true,
   }),
-  braiinsDeposit: Value.toggle({
-    name: 'Enable Braiins / Pool Deposit',
-    description:
-      'Show the Braiins Deposit tab in the dashboard, for funding a Braiins / Ocean / Datum mining payout address from your wallet. Turn off to hide the tab if you don’t mine.',
-    default: true,
-  }),
   bolt12: Value.toggle({
     name: 'Enable BOLT 12 Offers',
     description:
@@ -58,14 +51,6 @@ export const inputSpec = InputSpec.of({
       'Experimental privacy feature. Routes funds through extra hops; at startup the app enforces onion-only egress and verifies a signed operator registry (uses the bundled Tor).',
     warning:
       'EXPERIMENTAL. Leave off unless you understand the trade-offs. Enabling it generates additional keys.',
-    default: false,
-  }),
-  liquid: Value.toggle({
-    name: 'Use Liquid Hop in Anonymize (Experimental)',
-    description:
-      'Adds a Liquid hop to Anonymize. Requires installing the separate Liquid Electrum Server (elements-electrs) package. Only meaningful when Anonymize is on.',
-    warning:
-      'EXPERIMENTAL. The Liquid Electrum Server needs ~115 GB disk and ~14 GiB RAM during its initial sync; run it on a host with at least 32 GB total RAM alongside your other services.',
     default: false,
   }),
   logLevel: Value.select({

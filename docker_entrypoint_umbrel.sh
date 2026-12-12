@@ -16,7 +16,7 @@
 #   APP_PASSWORD                                           - the Umbrel app password
 #   AGENT_WALLET_MEMPOOL_API / _EXPLORER                   - optional local Mempool
 #       (set in exports.sh when a Mempool app is installed; empty -> public)
-#   AGENT_WALLET_ANONYMIZE / _LIQUID / _BOLT12 / _BRAIINS_DEPOSIT / _LOG_LEVEL
+#   AGENT_WALLET_ANONYMIZE / _BOLT12 / _LOG_LEVEL
 #       - feature toggles (compose defaults; advanced users can override)
 # LND data is mounted read-only at /mnt/lnd; the data volume is /data.
 set -e
@@ -45,7 +45,6 @@ export DASHBOARD_TOKEN="${APP_PASSWORD:-${DASHBOARD_TOKEN:-}}"
 
 # ── Logging + feature toggles (Umbrel has no config UI; override via compose). ─
 export LOG_LEVEL="${AGENT_WALLET_LOG_LEVEL:-INFO}"
-export BRAIINS_DEPOSIT_ENABLED="$([ "${AGENT_WALLET_BRAIINS_DEPOSIT:-true}" = "false" ] && echo false || echo true)"
 
 # BOLT 12 (default on): point the wallet at the co-resident gateway over loopback.
 # Empty keeps the gateway s6 service idle. Only "false" disables it.
@@ -98,24 +97,11 @@ if [ "${AGENT_WALLET_ANONYMIZE:-false}" = "true" ]; then
       echo "ANONYMIZE_STEPUP_COOKIE_HMAC_KEY_FERNET=$(k)"
       echo "ANONYMIZE_DECOY_SEED_FERNET=$(k)"
       echo "ANONYMIZE_DECOY_SEED_ACCOUNT_KEY=$(k)"
-      echo "ANONYMIZE_LIQUID_SEED_FERNET=$(k)"
     } > "$ANON_SECRETS"
   fi
   set -a; . "$ANON_SECRETS"; set +a
-  # Liquid hop (optional; needs the electrs-liquid app). Its exports.sh provides
-  # APP_ELECTRS_LIQUID_ELECTRS_NODE_IP / _NODE_PORT.
-  if [ "${AGENT_WALLET_LIQUID:-false}" = "true" ]; then
-    export ANONYMIZE_LIQUID_ENABLED=true
-    export ANONYMIZE_LIQUID_INTEGRATION_VERIFIED=true
-    LIQ_IP="${APP_ELECTRS_LIQUID_ELECTRS_NODE_IP:-10.21.21.50}"
-    LIQ_PORT="${APP_ELECTRS_LIQUID_ELECTRS_NODE_PORT:-50001}"
-    export ANONYMIZE_LIQUID_ELECTRUM_URL="tcp://${LIQ_IP}:${LIQ_PORT}"
-  else
-    export ANONYMIZE_LIQUID_ENABLED=false
-  fi
 else
   export ANONYMIZE_ENABLED=false
-  export ANONYMIZE_LIQUID_ENABLED=false
 fi
 
 # ── Umbrel network defaults. The app_proxy reaches the dashboard over the

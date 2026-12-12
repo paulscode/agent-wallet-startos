@@ -21,8 +21,7 @@ Install these StartOS services first:
 - **A Mempool explorer** — **Mempool** (the default) *or* **Mempool Pruned**. Pick one
   in the config; it must be installed, and it must follow the same chain as LND. Mempool
   Pruned can be pointed at the BLAKE2b companion node, and then its fees and transaction
-  lookups would come from the other chain. Mempool BIP-110 / RDTS is retired, and stays
-  selectable only for installs already using it.
+  lookups would come from the other chain.
 
 ## First use
 
@@ -39,11 +38,6 @@ The dashboard is served at `/dashboard/`; "Launch UI" takes you there.
 Anonymize is an **experimental** privacy feature, off by default. Enabling it
 generates additional keys and routes funds through extra hops, and the app enforces
 onion-only egress at startup.
-
-The **Liquid hop** is an optional add-on within Anonymize. It requires installing the
-separate **Liquid Electrum Server** package, which is heavyweight: roughly **115 GB of
-disk** and **~14 GiB of RAM** during its initial sync. Run it only on a server with
-ample resources (≥32 GB total RAM recommended alongside your other services).
 
 ## Backups
 
