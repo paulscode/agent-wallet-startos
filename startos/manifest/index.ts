@@ -15,10 +15,9 @@ export const manifest = setupManifest({
   marketingUrl: 'https://github.com/paulscode/agent-wallet',
   donationUrl: null,
   description: { short, long },
-  // StartOS 0.4.3: start-sdk 5 needs it, and so do the bridge addresses
-  // (`startos.internal`) the wallet reaches its dependencies at. The registry
-  // hides this release from older servers.
-  osVersion: '0.4.3',
+  // No osVersion: start-sdk stamps its own floor (0.4.3 for SDK 5), which the
+  // bridge addresses (`startos.internal`) also need. An explicit value would
+  // go stale on the next SDK move.
   // One data volume holds Postgres, Redis, Tor state, the BOLT 12 gateway state,
   // and the generated secrets/key backups. Dependency volumes (LND) are mounted
   // via mountDependency in main.ts, not declared here. Dependencies themselves
