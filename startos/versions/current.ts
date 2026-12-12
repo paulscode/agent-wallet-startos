@@ -15,6 +15,9 @@ export const current = VersionInfo.of({
       'advisories, Node 24, and current Python and Debian images. ' +
       'Updates the Lightning library behind the BOLT 12 gateway with fixes ' +
       'for crashes and denial-of-service bugs in onion messages. ' +
+      'The gateway gets its list of peer addresses again, which it needs to ' +
+      'reply to a BOLT 12 payer it is not connected to, and no longer fills ' +
+      'the log with hundreds of lines a second. ' +
       'Reaches LND, the indexer and Mempool at their StartOS 0.4.3 bridge ' +
       'addresses. ' +
       'Stop, updates and restarts can no longer be held up by a status ' +
