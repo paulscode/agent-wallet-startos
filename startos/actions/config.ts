@@ -4,10 +4,8 @@ import { sdk } from '../sdk'
 const { InputSpec, Value } = sdk
 
 export const inputSpec = InputSpec.of({
-  // 0.4.x defaults to Fulcrum — the indexer featured in the official 0.4
-  // marketplace (Electrs moved to the community marketplace), so most 0.4 users
-  // run it. The 0.3.x package defaults to Electrs, which is featured in the
-  // 0.3.5.1 Bitcoin section. Keep the two version defaults intentionally different.
+  // Defaults to Fulcrum, the indexer featured in the official 0.4 marketplace
+  // (Electrs moved to the community marketplace), so most users run it.
   indexer: Value.select({
     name: 'Indexer',
     description:

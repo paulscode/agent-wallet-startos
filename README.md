@@ -42,8 +42,8 @@ twice the 30 s after which `exec` kills Node Connectivity's curl.
   `startos/`). Dependencies are reached at their bridge addresses
   (`startos.internal:<port>`), which 0.4.3 introduced.
 
-StartOS 0.3.5.1 is end of life. Its package (`manifest.yaml` + `scripts/`) is no
-longer built; 0.4.18:4 was the last release that carried it.
+StartOS 0.3.5.1 is end of life; 0.4.18:4 was the last release with a package for it, and
+its sources are gone from this repository (they are in git history).
 
 ## Building
 

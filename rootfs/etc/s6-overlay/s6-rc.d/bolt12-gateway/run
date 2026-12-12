@@ -4,8 +4,8 @@
 # routes them to the wallet over loopback gRPC; the wallet mints invoices via
 # its own LND. Owns no funds, channels, or preimages.
 #
-# Runs only when the BOLT 12 toggle is on: the version layer (main.ts on 0.4.x,
-# docker_entrypoint.sh on 0.3.x) sets BOLT12_GATEWAY_GRPC to the loopback target
+# Runs only when the BOLT 12 toggle is on: the platform layer (main.ts on StartOS,
+# the Umbrel entrypoint on Umbrel) sets BOLT12_GATEWAY_GRPC to the loopback target
 # when enabled and leaves it empty when off. When off, idle without restart-
 # looping so the service slot stays put cheaply.
 if [ -z "${BOLT12_GATEWAY_GRPC:-}" ]; then

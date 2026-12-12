@@ -58,20 +58,13 @@ RUN curl -fsSL "https://github.com/just-containers/s6-overlay/releases/download/
     && tar -C / -Jxpf /tmp/s6-arch.tar.xz \
     && rm -f /tmp/s6-noarch.tar.xz /tmp/s6-arch.tar.xz
 
-# The s6 service tree + entrypoint. The 0.3.5.x health checks are injected into
-# the running container (`docker exec health-check.sh ...`), so the script must
-# be on $PATH; /usr/local/bin is. The 0.4.x path runs its checks from main.ts and
-# does not use this script.
+# The s6 service tree + entrypoint. Health checks run from main.ts.
 COPY rootfs/ /
 COPY docker_entrypoint_040.sh /usr/local/bin/docker_entrypoint_040.sh
-COPY docker_entrypoint.sh /usr/local/bin/docker_entrypoint.sh
-COPY assets/scripts/health-check.sh /usr/local/bin/health-check.sh
 COPY assets/scripts/lnd_rest_target.py /usr/local/bin/lnd_rest_target.py
 # BOLT 12 onion-message gateway binary (from its published image).
 COPY --from=gateway /usr/local/bin/bolt12-gateway /usr/local/bin/bolt12-gateway
 RUN chmod +x /usr/local/bin/docker_entrypoint_040.sh \
-      /usr/local/bin/docker_entrypoint.sh \
-      /usr/local/bin/health-check.sh \
       /usr/local/bin/bolt12-gateway \
       /etc/s6-overlay/scripts/* \
       /etc/s6-overlay/s6-rc.d/*/run \

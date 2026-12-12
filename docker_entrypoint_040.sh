@@ -5,8 +5,8 @@
 #
 # The dynamic values (SECRET_KEY, POSTGRES_PASSWORD, REDIS_PASSWORD, DASHBOARD_TOKEN,
 # LND_*, the indexer/mempool selection, BITCOIN_NETWORK, the anonymize keys) are
-# already in the environment — set by main.ts on 0.4.x, or by docker_entrypoint.sh
-# on 0.3.x.
+# already in the environment: set by main.ts on StartOS, or by
+# docker_entrypoint_umbrel.sh on Umbrel.
 set -e
 
 # Dashboard / API.
@@ -78,7 +78,7 @@ export ANONYMIZE_TRUSTED_LOCAL_CHAIN_BACKEND="${ANONYMIZE_TRUSTED_LOCAL_CHAIN_BA
 # registry verifies.
 export ANONYMIZE_REGISTRY_RELEASE_KEY_FINGERPRINTS="${ANONYMIZE_REGISTRY_RELEASE_KEY_FINGERPRINTS:-FF76D4843EBD7FA06D92DC0CB8AB7B8E7E280E1A}"
 
-# BOLT 12: the version layer (main.ts on 0.4.x, docker_entrypoint.sh on 0.3.x)
+# BOLT 12: the platform layer (main.ts on StartOS, the Umbrel entrypoint on Umbrel)
 # sets BOLT12_GATEWAY_GRPC to the loopback gateway target when the BOLT 12 toggle
 # is on, and leaves it empty when off. The bundled gateway daemon (s6 service
 # `bolt12-gateway`) and the wallet's BOLT 12 runtime both gate on this value. The

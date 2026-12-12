@@ -18,8 +18,7 @@ export const configJson = FileHelper.json(
     mempool: z
       .enum(['mempool', 'mempool-pruned', 'mempool-rdts'])
       .catch('mempool'),
-    // 0.4.x defaults to Fulcrum (see actions/config.ts); the 0.3.x package
-    // defaults to Electrs.
+    // Defaults to Fulcrum (see actions/config.ts).
     indexer: z.enum(['electrs', 'fulcrum']).catch('fulcrum'),
     // start-sdk 5 text fields reject '', so blank is null. init normalizes an
     // '' stored by an older version (seedFiles.ts).

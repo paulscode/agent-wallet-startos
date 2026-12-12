@@ -2,7 +2,6 @@
 builds/
 internal_docs/
 startos/*.js
-scripts/*.js
 node_modules/
 .DS_Store
 .vscode/

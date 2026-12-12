@@ -3,8 +3,8 @@
 #
 # Umbrel has no StartOS-style config form, so user choices come from the
 # environment (set by docker-compose with sensible defaults) and from which
-# dependency apps are installed (wired host-side in exports.sh). This mirrors
-# docker_entrypoint.sh (the StartOS 0.3.x shim): generate + persist the secrets,
+# dependency apps are installed (wired host-side in exports.sh). It does what
+# main.ts does on StartOS: generate + persist the secrets,
 # read LND's credentials from the mounted LND volume, wire the indexer/mempool,
 # then hand off to the shared supervisor entrypoint (docker_entrypoint_040.sh),
 # which sets the static infra env and execs s6-overlay.
