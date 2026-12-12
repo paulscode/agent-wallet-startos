@@ -1,32 +1,32 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.4.19:0',
+  version: '0.4.20:0',
   releaseNotes: {
     en_US:
       'Requires StartOS 0.4.3. ' +
-      'Boltz swap terms are now checked in full before the wallet funds or ' +
-      'pays a swap. ' +
-      'Boltz claims are no longer reported as failed after they broadcast, ' +
-      'and the fallback claim and refund for when Boltz will not co-sign now ' +
-      'build valid transactions, including in Anonymize. Bitcoin claims and ' +
-      'refunds are also broadcast through your own LND. ' +
-      'Security updates: Python, Node and Rust dependencies with published ' +
-      'advisories, Node 24, and current Python and Debian images. ' +
-      'Updates the Lightning library behind the BOLT 12 gateway with fixes ' +
-      'for crashes and denial-of-service bugs in onion messages. ' +
-      'The gateway gets its list of peer addresses again, which it needs to ' +
-      'reply to a BOLT 12 payer it is not connected to, and no longer fills ' +
-      'the log with hundreds of lines a second. ' +
-      'Reaches LND, the indexer and Mempool at their StartOS 0.4.3 bridge ' +
-      'addresses. ' +
-      'Stop, updates and restarts can no longer be held up by a status ' +
-      'check that never finishes. ' +
-      'Uses version 5 of the packaging SDK.',
+      'A swap Boltz has already locked up can now be finished without Boltz. ' +
+      'The fallback claim and refund find the swap on chain when Boltz cannot ' +
+      'be asked, a swap you already paid is no longer marked failed when Boltz ' +
+      'stops answering, and a failed fallback claim can be tried again. ' +
+      "Restarts no longer hand Anonymize swaps to the wallet's own swap " +
+      'processor, or Braiins deposits paid from another wallet to your node. ' +
+      'Anonymize can now refund an on-chain swap, also after its operator goes ' +
+      'away. Its claims go out through its own operator and connection after ' +
+      'its checks and delay, and a claim the operator does not take is sent ' +
+      'anyway. Claims and refunds pay a current fee rate, with a cap. ' +
+      "A swap's timeout is checked before the wallet pays or funds it, and " +
+      'before a claim reveals your preimage the lockup must be on chain in ' +
+      'full. ' +
+      'Boltz is still the only swap service in this version and may not ' +
+      'complete swaps until it is fully back. If it never locks up a swap ' +
+      'you paid, the Lightning payment comes back when the swap times out. ' +
+      'Support for other swap services is planned for the next release.',
   },
   migrations: {
     // Nothing on disk changes shape. A blank Mempool URL stored as '' becomes
-    // null in init (seedFiles.ts), which runs on every update.
+    // null in init (seedFiles.ts), which runs on every update. The app's own
+    // database migration (052) runs at start.
     up: async ({ effects }) => {},
     down: IMPOSSIBLE,
   },
