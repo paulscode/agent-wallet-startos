@@ -23,11 +23,8 @@
 #   GATEWAY_IMAGE paulscode/agent-wallet-bolt12-gateway:0.1.4
 #                 (LDK lightning 0.2.7, Rust 1.98, Debian 13.8)
 # Override for a dev build, e.g. --build-arg APP_IMAGE=<image>
-# PLACEHOLDER (0.4.19:0): these tags are not pushed yet, so a build fails here.
-# Push both images, then append each one's manifest-list digest
-# (image:tag@sha256:...) before the release build.
-ARG APP_IMAGE=paulscode/agent-wallet:0.4.19
-ARG GATEWAY_IMAGE=paulscode/agent-wallet-bolt12-gateway:0.1.4
+ARG APP_IMAGE=paulscode/agent-wallet:0.4.19@sha256:3b949827bc896be1b2ad69851e16c5567791ea86b8a220fdcd18639a0f859402
+ARG GATEWAY_IMAGE=paulscode/agent-wallet-bolt12-gateway:0.1.4@sha256:416d1e583f81d7243373a8b022ceac0b52e4279f4e15e5468ea9a09834b7659f
 
 FROM ${GATEWAY_IMAGE} AS gateway
 
