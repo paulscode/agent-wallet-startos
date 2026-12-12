@@ -1,27 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.4.20:0',
+  version: '0.4.21:0',
   releaseNotes: {
     en_US:
       'Requires StartOS 0.4.3. ' +
-      'A swap Boltz has already locked up can now be finished without Boltz. ' +
-      'The fallback claim and refund find the swap on chain when Boltz cannot ' +
-      'be asked, a swap you already paid is no longer marked failed when Boltz ' +
-      'stops answering, and a failed fallback claim can be tried again. ' +
-      "Restarts no longer hand Anonymize swaps to the wallet's own swap " +
-      'processor, or Braiins deposits paid from another wallet to your node. ' +
-      'Anonymize can now refund an on-chain swap, also after its operator goes ' +
-      'away. Its claims go out through its own operator and connection after ' +
-      'its checks and delay, and a claim the operator does not take is sent ' +
-      'anyway. Claims and refunds pay a current fee rate, with a cap. ' +
-      "A swap's timeout is checked before the wallet pays or funds it, and " +
-      'before a claim reveals your preimage the lockup must be on chain in ' +
-      'full. ' +
-      'Boltz is still the only swap service in this version and may not ' +
-      'complete swaps until it is fully back. If it never locks up a swap ' +
-      'you paid, the Lightning payment comes back when the swap times out. ' +
-      'Support for other swap services is planned for the next release.',
+      'Fixes new installs of 0.4.20, which stopped at the database setup on ' +
+      'their first start. Installs that updated to 0.4.20 were not affected. ' +
+      'Also carries everything in 0.4.20: a swap Boltz has already locked up ' +
+      'can be finished without Boltz, your preimage only goes out for a lockup ' +
+      'that is on chain in full, Anonymize can refund on-chain swaps and sends ' +
+      'claims through its own connection, and claims and refunds pay a current ' +
+      'fee rate, with a cap. Boltz is still the only swap service in this ' +
+      'version; support for other swap services is planned for the next release.',
   },
   migrations: {
     // Nothing on disk changes shape. A blank Mempool URL stored as '' becomes
