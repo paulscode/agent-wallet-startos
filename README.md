@@ -19,7 +19,7 @@ payouts). It integrates with installed StartOS services as prerequisites:
 
 - **LND** (always) — over REST, using the cert + macaroon from LND's mounted volume.
 - **One indexer** — Electrs *or* Fulcrum (selected in config).
-- **One Mempool explorer** — official `mempool` (default) or `mempool-pruned` (selected in config).
+- **One Mempool explorer**: official `mempool` (default) or `mempool-pruned` (selected in config).
 
 On StartOS 0.4.x the package reports two health checks: **Web Interface** (the
 dashboard's port is listening; the readiness signal) and **Node Connectivity**
