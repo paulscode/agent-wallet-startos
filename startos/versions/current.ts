@@ -16,14 +16,20 @@ const writeRaw = (subpath: string, data: Record<string, unknown>) =>
 export const current = VersionInfo.of({
   version: '0.5.0:0',
   releaseNotes: {
-    // DRAFT for Paul's review before release.
     en_US:
-      'Requires StartOS 0.4.3. ' +
-      'Swaps use SATS Routing and Middle Way, with Boltz kept for swaps made ' +
-      'with it. The Liquid option in Anonymize and the Braiins deposit feature ' +
-      'are removed; finish or cancel any Braiins deposit before updating. ' +
-      'Mempool BIP-110 is no longer offered: an install still using it is ' +
-      'moved to the official Mempool, which needs to be installed.',
+      'Requires StartOS 0.4.3. Before updating, finish or cancel any Braiins ' +
+      'deposit. ' +
+      'Swaps now go to SATS Routing, then Middle Way; Boltz stays only for swaps ' +
+      'made with it. Each swap shows its service, limits come from the services ' +
+      '(up to 10,000,000 sats), and you never pay a service more than the fee you ' +
+      'were shown. ' +
+      'Removed: Braiins deposits (a banner offers a refund for any old deposit ' +
+      'still in a swap lockup), the Liquid option in Anonymize (it never actually ' +
+      'routed through Liquid, so no funds are affected), and Mempool BIP-110 (an ' +
+      'install still using it moves to the official Mempool, which needs to be ' +
+      'installed). ' +
+      'Anonymize amount sizes are 100,000 to 2,000,000 sats, and a failed ' +
+      'Anonymize startup check no longer stops the wallet.',
   },
   migrations: {
     // Drop the settings of the removed features, and move an install still on

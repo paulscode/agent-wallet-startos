@@ -70,6 +70,9 @@ node_modules: package.json
 # The universal package into builds/<version>/ + SHA256SUMS.
 release: javascript/index.js | check-init
 	@test -n "$(PKG_VERSION)" || { echo "ERROR: could not read the version from startos/versions/current.ts."; exit 1; }
+	@# The app image pinned in both Dockerfiles must be the release's own core
+	@# version (x.y.z of x.y.z.N): a forgotten pin ships the previous app.
+	@./assets/scripts/check-app-pin.sh "$(PKG_VERSION)" Dockerfile Dockerfile.umbrel
 	rm -rf $(BUILD_DIR) && mkdir -p $(BUILD_DIR)
 	start-cli s9pk pack --icon icon.svg -o $(BUILD_DIR)/$(PKG_ID)-040.s9pk
 	cd $(BUILD_DIR) && sha256sum *.s9pk > SHA256SUMS
