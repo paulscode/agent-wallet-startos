@@ -18,12 +18,12 @@
 # tested image set. Both are multi-arch (linux/amd64 + linux/arm64). This is the
 # same app + gateway image set the Umbrel wrapper pins, so both packages run
 # byte-identical binaries.
-#   APP_IMAGE     paulscode/agent-wallet:0.4.21
+#   APP_IMAGE     paulscode/agent-wallet:0.5.0
 #                 (python:3.12-slim 3.12.16, Debian 13.8, Node 24.24.0)
 #   GATEWAY_IMAGE paulscode/agent-wallet-bolt12-gateway:0.1.4
 #                 (LDK lightning 0.2.7, Rust 1.98, Debian 13.8)
 # Override for a dev build, e.g. --build-arg APP_IMAGE=<image>
-ARG APP_IMAGE=paulscode/agent-wallet:0.4.21@sha256:dd21f983ef16339a97e8cf72df4e1aa57c182b34f003f44adb620da594ddf779
+ARG APP_IMAGE=paulscode/agent-wallet:0.5.0@sha256:26fccb1436c8156269bd3f8e8ce84ea4cbee7480f84cd018f8bcb46c26cf050d
 ARG GATEWAY_IMAGE=paulscode/agent-wallet-bolt12-gateway:0.1.4@sha256:416d1e583f81d7243373a8b022ceac0b52e4279f4e15e5468ea9a09834b7659f
 
 FROM ${GATEWAY_IMAGE} AS gateway
