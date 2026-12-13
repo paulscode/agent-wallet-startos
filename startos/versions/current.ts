@@ -27,7 +27,7 @@ export const current = VersionInfo.of({
       'still in a swap lockup), the Liquid option in Anonymize (it never actually ' +
       'routed through Liquid, so no funds are affected), and Mempool BIP-110 (an ' +
       'install still using it moves to the official Mempool, which needs to be ' +
-      'installed). ' +
+      'installed; until it is, the wallet uses public mempool.space). ' +
       'Anonymize amount sizes are 100,000 to 2,000,000 sats, and a failed ' +
       'Anonymize startup check no longer stops the wallet.',
   },
